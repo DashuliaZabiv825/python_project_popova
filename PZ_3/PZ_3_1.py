@@ -10,7 +10,6 @@ while type(x) != int:  # обработка исключений
     except ValueError:
         print("Неправильно ввели!")
         x = input("Введите x (1-8): ")
-
 y = input("Введите y (1-8): ")
 while type(y) != int:
     try:
