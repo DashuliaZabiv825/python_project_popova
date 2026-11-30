@@ -1,25 +1,30 @@
-# Даны два целых числа A и B (A < B).
-# Вывести в порядке возрастания все целые числа
-# от A до B включительно, а также их количество.
+# Даны два целых числа A и B (A < B). Вывести в порядке возрастания
+# все целые числа, расположенные между A и B (включая сами числа A и B),
+# а также количество N этих чисел.
+a = input("Введите A: ")
+while type(a) != int:  # обработка исключений
+    try:
+        a = int(a)
+    except ValueError:
+        print("Неправильно ввели!")
+        a = input("Введите A: ")
 
-def print_numbers(a, b):
-    count = 0
+b = input("Введите B (больше A): ")
+while type(b) != int:
+    try:
+        b = int(b)
+        if a >= b:
+            raise ValueError
+    except ValueError:
+        print("Неправильно ввели!")
+        b = input("Введите B (больше A): ")
 
-    for number in range(a, b + 1):
-        print(number)
-        count += 1
+n = 0
+i = a
+while i <= b:
+    print(i, end=' ')
+    i += 1
+    n += 1
 
-    print("Количество чисел:", count)
-
-
-try:
-    a = int(input("Введите A: "))
-    b = int(input("Введите B: "))
-
-    if a < b:
-        print_numbers(a, b)
-    else:
-        print("Ошибка! A должно быть меньше B.")
-
-except ValueError:
-    print("Ошибка! Введите целые числа.")
+print()
+print("Количество чисел N:", n)

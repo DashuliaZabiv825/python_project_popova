@@ -1,32 +1,28 @@
-# Описать функцию DigitCountSum(K, C, S),
-# находящую количество C цифр целого положительного
-# числа K, а также их сумму S.
-# Найти количество и сумму цифр для пяти чисел.
-
-def digit_count_sum(k):
-    count = 0
-    total = 0
-
-    while k > 0:
-        digit = k % 10
-        count += 1
-        total += digit
-        k //= 10
-
-    return count, total
+# Функция DigitCountSum(K, C, S) находит количество C цифр целого
+# положительного числа K, а также их сумму S.
+# Находим количество и сумму цифр для каждого из пяти данных чисел.
+def digit_count_sum(x):
+    c = 0
+    s = 0
+    while x > 0:
+        x, d = divmod(x, 10)
+        s += d
+        c += 1
+    return c, s
 
 
-try:
-    for i in range(5):
-        k = int(input("Введите положительное число: "))
+i = 1
+while i <= 5:
+    k = input("Введите целое положительное число: ")
+    while type(k) != int:  # обработка исключений
+        try:
+            k = int(k)
+            if k <= 0:
+                raise ValueError
+        except ValueError:
+            print("Неправильно ввели!")
+            k = input("Введите целое положительное число: ")
 
-        if k > 0:
-            c, s = digit_count_sum(k)
-
-            print("Количество цифр:", c)
-            print("Сумма цифр:", s)
-        else:
-            print("Ошибка! Число должно быть положительным.")
-
-except ValueError:
-    print("Ошибка! Введите целое число.")
+    count, total = digit_count_sum(k)
+    print("Количество цифр:", count, "Сумма цифр:", total)
+    i += 1

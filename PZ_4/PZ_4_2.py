@@ -1,24 +1,18 @@
-# Дано целое число N (> 0).
-# Если оно является степенью числа 3,
-# вывести TRUE, иначе вывести FALSE.
+# Дано целое число N (>0). Если оно является степенью числа 3,
+# то вывести TRUE, если не является — вывести FALSE.
+n = input("Введите N (больше 0): ")
+while type(n) != int:  # обработка исключений
+    try:
+        n = int(n)
+        if n <= 0:
+            raise ValueError
+    except ValueError:
+        print("Неправильно ввели!")
+        n = input("Введите N (больше 0): ")
 
-def check_power(n):
-    while n % 3 == 0 and n > 1:
-        n //= 3
+# Делим на 3, пока делится без остатка. Для степени тройки останется 1
+a = n
+while a % 3 == 0:
+    a //= 3
 
-    return n == 1
-
-
-try:
-    n = int(input("Введите N: "))
-
-    if n > 0:
-        if check_power(n):
-            print("TRUE")
-        else:
-            print("FALSE")
-    else:
-        print("Ошибка! N должно быть больше 0.")
-
-except ValueError:
-    print("Ошибка! Введите целое число.")
+print("TRUE" if a == 1 else "FALSE")

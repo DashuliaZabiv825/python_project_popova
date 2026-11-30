@@ -1,20 +1,30 @@
-# Даны координаты поля шахматной доски x, y.
-# Левое нижнее поле (1, 1) является черным.
+# Даны целые числа a, b, c.
 # Проверить истинность высказывания:
-# «Данное поле является белым».
+# «Существует треугольник со сторонами a, b, c».
+a = input("Введите a: ")
+while type(a) != int:  # обработка исключений
+    try:
+        a = int(a)
+    except ValueError:
+        print("Неправильно ввели!")
+        a = input("Введите a: ")
 
-def check_color(x, y):
-    return (x + y) % 2 == 1
+b = input("Введите b: ")
+while type(b) != int:
+    try:
+        b = int(b)
+    except ValueError:
+        print("Неправильно ввели!")
+        b = input("Введите b: ")
 
+c = input("Введите c: ")
+while type(c) != int:
+    try:
+        c = int(c)
+    except ValueError:
+        print("Неправильно ввели!")
+        c = input("Введите c: ")
 
-try:
-    x = int(input("Введите x (1-8): "))
-    y = int(input("Введите y (1-8): "))
-
-    if 1 <= x <= 8 and 1 <= y <= 8:
-        print(check_color(x, y))
-    else:
-        print("Ошибка! Координаты должны быть от 1 до 8.")
-
-except ValueError:
-    print("Ошибка! Введите целые числа.")
+# Стороны положительные и каждая меньше суммы двух других
+t = a > 0 and b > 0 and c > 0 and a + b > c and a + c > b and b + c > a
+print("Высказывание истинно" if t else "Высказывание ложно")
